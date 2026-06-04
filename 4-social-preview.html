@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Locale — Social Preview</title>
+<style>
+  :root{--bg:#0b0d11;--ink:#e8ebf0;--muted:#8b93a4;--accent:#10b981;--accent2:#34d399;--line:#252a33;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:radial-gradient(120% 120% at 50% 0%,#161a22,#0b0d11);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:30px 0;gap:8px}
+  a.nav{align-self:flex-start;margin-left:24px;color:var(--muted);font-size:13px;text-decoration:none}
+  a.nav:hover{color:var(--ink)}
+  .head{text-align:center;margin-bottom:6px}
+  .head h1{font-size:18px}.head p{color:var(--muted);font-size:13px;margin-top:4px}
+  .tabs{display:inline-flex;background:#151921;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:8px}
+  .tabs button{background:none;border:none;color:var(--muted);padding:7px 18px;font-size:12px;cursor:pointer;font-weight:600}
+  .tabs button.on{background:#1d222c;color:var(--ink)}
+
+  .phone{position:relative;width:330px;height:660px;border-radius:36px;background:#000;border:9px solid #1b1f27;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+  .reel{position:absolute;inset:0;background:radial-gradient(120% 100% at 50% 40%,#243024,#141914)}
+  .reel svg{position:absolute;inset:0;width:100%;height:100%}
+  .rr{stroke:#333b47;stroke-width:4}.rr.maj{stroke:#3c4655;stroke-width:7}
+  .rhouse{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:19px;box-shadow:0 8px 24px rgba(16,185,129,.6);border:3px solid #04130d;z-index:3}
+  .rpin{position:absolute;width:20px;height:20px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;z-index:2}
+  .rpin span{transform:rotate(45deg);display:block;font-size:9px;text-align:center;line-height:18px}
+
+  /* IG-style chrome */
+  .ig-top{position:absolute;top:14px;left:0;right:0;display:flex;justify-content:space-between;padding:0 16px;z-index:10;font-size:14px;font-weight:600}
+  .topc{display:flex;gap:18px;color:#fff;opacity:.95}.topc .on{border-bottom:2px solid #fff;padding-bottom:4px}
+  .priceTag{position:absolute;top:54px;left:16px;background:var(--accent);color:#04130d;font-weight:800;font-size:15px;padding:6px 13px;border-radius:10px;z-index:10}
+  .captionCard{position:absolute;left:16px;right:80px;bottom:96px;z-index:10}
+  .captionCard .who{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+  .captionCard .who .a{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:14px}
+  .captionCard .who .follow{margin-left:6px;border:1px solid #fff;border-radius:6px;padding:2px 8px;font-size:11px;font-weight:600}
+  .captionCard p{font-size:13px;margin-top:9px;line-height:1.5;color:#f2f4f7}
+  .captionCard .tags{color:var(--accent2);font-weight:600}
+  .music{display:flex;align-items:center;gap:7px;font-size:12px;margin-top:9px;opacity:.9}
+
+  /* lower-third POI (the locale signature) */
+  .poiCard{position:absolute;left:16px;right:80px;bottom:200px;background:rgba(12,15,20,.92);border:1px solid var(--line);border-radius:13px;padding:11px 13px;display:flex;align-items:center;gap:11px;z-index:9;backdrop-filter:blur(8px)}
+  .poiCard .ic{width:38px;height:38px;border-radius:10px;background:#3b82f6;display:grid;place-items:center;font-size:18px}
+  .poiCard .tx h4{font-size:14px}.poiCard .tx p{font-size:11px;color:var(--muted)}
+  .poiCard .dt{margin-left:auto;text-align:right}.poiCard .dt b{font-size:18px;color:var(--accent2)}.poiCard .dt small{display:block;font-size:9px;color:var(--muted)}
+
+  .rail{position:absolute;right:12px;bottom:120px;display:flex;flex-direction:column;gap:20px;align-items:center;z-index:10}
+  .rail .it{text-align:center;font-size:11px;color:#fff}
+  .rail .it .ico{font-size:24px;display:block}
+  .progress{position:absolute;bottom:0;left:0;right:0;height:3px;background:rgba(255,255,255,.2);z-index:11}
+  .progress i{display:block;height:100%;width:64%;background:#fff}
+
+  .blurb{max-width:330px;text-align:center;color:var(--muted);font-size:12px;margin-top:8px;line-height:1.5}
+</style>
+</head>
+<body>
+  <a class="nav" href="index.html">← all prototypes</a>
+  <div class="head">
+    <h1>How the reel lands on social</h1>
+    <p>Same render, distributed where buyers actually scroll</p>
+    <div class="tabs"><button class="on">Instagram</button><button>TikTok</button><button>小红书</button></div>
+  </div>
+
+  <div class="phone">
+    <div class="reel">
+      <svg viewBox="0 0 330 660" preserveAspectRatio="xMidYMid slice">
+        <line class="rr maj" x1="0" y1="277" x2="330" y2="277"/><line class="rr maj" x1="165" y1="0" x2="165" y2="660"/>
+        <line class="rr" x1="0" y1="140" x2="330" y2="140"/><line class="rr" x1="0" y1="430" x2="330" y2="430"/>
+        <line class="rr" x1="70" y1="0" x2="70" y2="660"/><line class="rr" x1="260" y1="0" x2="260" y2="660"/>
+      </svg>
+      <div class="rpin" style="left:30%;top:26%;background:#3b82f6"><span>🎓</span></div>
+      <div class="rpin" style="left:64%;top:34%;background:#f97316"><span>☕</span></div>
+      <div class="rpin" style="left:24%;top:52%;background:#a855f7"><span>🛍️</span></div>
+      <div class="rpin" style="left:70%;top:56%;background:#22c55e"><span>🌳</span></div>
+      <div class="rhouse">🏡</div>
+    </div>
+
+    <div class="ig-top"><div class="topc"><span>Following</span><span class="on">For You</span></div><span>⌕</span></div>
+    <div class="priceTag">$749,000 · 4bd 3ba</div>
+
+    <div class="poiCard">
+      <div class="ic">🎓</div>
+      <div class="tx"><h4>Oakridge Elementary</h4><p>★ 9/10 · top-rated</p></div>
+      <div class="dt"><b>4</b><small>min drive</small></div>
+    </div>
+
+    <div class="captionCard">
+      <div class="who"><span class="a">👩‍💼</span> sarahchen.realty <span class="follow">Follow</span></div>
+      <p>This Maple Grove home is 4 min from a 9/10 school 🎓, 3 min to coffee ☕ + the park 🌳. Location does the selling. <span class="tags">#bellevue #justlisted #neighborhoodtour</span></p>
+      <div class="music">♪ original audio — Locale reel</div>
+    </div>
+
+    <div class="rail">
+      <div class="it"><span class="ico">❤️</span>1,284</div>
+      <div class="it"><span class="ico">💬</span>96</div>
+      <div class="it"><span class="ico">↗️</span>412</div>
+      <div class="it"><span class="ico">🔖</span>203</div>
+    </div>
+    <div class="progress"><i></i></div>
+  </div>
+
+  <p class="blurb">The neighborhood POI cards + drive-times are the signature that makes a <b>Locale</b> reel instantly recognizable in-feed — and they're the part generic photo-video tools can't fake.</p>
+</body>
+</html>

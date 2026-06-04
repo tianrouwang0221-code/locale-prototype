@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Locale — Dashboard</title>
+<style>
+  :root{--bg:#0f1115;--panel:#171a21;--panel2:#1d212b;--line:#2a2f3a;--ink:#e8ebf0;--muted:#8b93a4;--accent:#10b981;--accent2:#34d399;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+  .top{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(15,17,21,.9);backdrop-filter:blur(8px);z-index:10}
+  .brand{display:flex;align-items:center;gap:10px}
+  .logo{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:800;color:#04130d}
+  .brand h1{font-size:15px}.brand small{display:block;color:var(--muted);font-size:11px}
+  .nav{display:flex;gap:4px}
+  .nav a{color:var(--muted);text-decoration:none;font-size:13px;padding:8px 14px;border-radius:8px}
+  .nav a.on,.nav a:hover{background:var(--panel2);color:var(--ink)}
+  .me{display:flex;align-items:center;gap:10px}
+  .av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:16px}
+  .newbtn{background:var(--accent);color:#04130d;border:none;font-weight:700;border-radius:9px;padding:9px 16px;font-size:13px;cursor:pointer}
+
+  .wrap{max-width:1140px;margin:0 auto;padding:28px}
+  .hero{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:22px}
+  .hero h2{font-size:24px}.hero p{color:var(--muted);font-size:14px;margin-top:4px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .stat .k{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+  .stat .v{font-size:26px;font-weight:800;margin-top:6px}
+  .stat .d{font-size:12px;color:var(--accent2);margin-top:4px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;transition:.18s}
+  .card:hover{transform:translateY(-3px);border-color:var(--accent)}
+  .thumb{position:relative;aspect-ratio:16/10;background:radial-gradient(120% 120% at 50% 40%,#243024,#141914);overflow:hidden}
+  .thumb svg{position:absolute;inset:0;width:100%;height:100%}
+  .tr{stroke:#333b47;stroke-width:4}.tr.maj{stroke:#3c4655;stroke-width:7}
+  .thouse{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:14px;box-shadow:0 6px 18px rgba(16,185,129,.5);border:2px solid #04130d;z-index:2}
+  .tpin{position:absolute;width:16px;height:16px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:1.5px solid #fff}
+  .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;font-size:16px;opacity:0;transition:.2s;z-index:5}
+  .card:hover .play{opacity:1}
+  .dur{position:absolute;bottom:8px;right:8px;background:rgba(0,0,0,.7);font-size:11px;padding:2px 7px;border-radius:5px;z-index:3}
+  .badge{position:absolute;top:8px;left:8px;font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px;z-index:3}
+  .badge.ready{background:rgba(16,185,129,.2);color:var(--accent2);border:1px solid var(--accent)}
+  .badge.render{background:rgba(245,158,11,.18);color:#fbbf24;border:1px solid #b45309}
+  .badge.draft{background:#2a2f3a;color:var(--muted)}
+  .meta{padding:13px 15px}
+  .meta h3{font-size:14px}.meta .addr{font-size:12px;color:var(--muted);margin-top:2px}
+  .meta .row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12px;color:var(--muted)}
+  .meta .price{color:var(--accent2);font-weight:700}
+  .tpl{background:var(--panel2);border-radius:20px;padding:2px 8px;font-size:11px}
+</style>
+</head>
+<body>
+  <div class="top">
+    <div class="brand"><div class="logo">L</div><div><h1>Locale</h1><small>working name</small></div></div>
+    <div class="nav">
+      <a class="on" href="#">My Reels</a>
+      <a href="1-studio.html">Studio</a>
+      <a href="#">Templates</a>
+      <a href="#">Analytics</a>
+    </div>
+    <div class="me"><button class="newbtn" onclick="location.href='1-studio.html'">+ New reel</button><div class="av">👩‍💼</div></div>
+  </div>
+
+  <div class="wrap">
+    <div class="hero">
+      <div><h2>Welcome back, Sarah 👋</h2><p>12 reels created this month · 8.4k total views across socials</p></div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="k">Reels created</div><div class="v">37</div><div class="d">▲ 12 this month</div></div>
+      <div class="stat"><div class="k">Total views</div><div class="v">42.1k</div><div class="d">▲ 18% vs last mo</div></div>
+      <div class="stat"><div class="k">Avg. watch time</div><div class="v">71%</div><div class="d">▲ 6 pts</div></div>
+      <div class="stat"><div class="k">Tour requests</div><div class="v">29</div><div class="d">▲ from reels</div></div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </div>
+
+<script>
+  const COLORS=['#3b82f6','#f97316','#a855f7','#22c55e','#14b8a6'];
+  const LISTINGS=[
+    {addr:'1428 Maple Grove Ln',city:'Bellevue',price:'$749K',tpl:'Family',status:'ready',views:'3.2k',dur:'0:14'},
+    {addr:'88 Harborview Tower #2104',city:'Seattle',price:'$1.2M',tpl:'Urban',status:'ready',views:'5.7k',dur:'0:18'},
+    {addr:'12 Cedar Ridge Ct',city:'Redmond',price:'$925K',tpl:'Family',status:'render',views:'—',dur:'0:15'},
+    {addr:'455 Lakeshore Dr',city:'Kirkland',price:'$2.1M',tpl:'Luxe',status:'ready',views:'9.1k',dur:'0:22'},
+    {addr:'7 Birchwood Pl',city:'Sammamish',price:'$1.05M',tpl:'Family',status:'draft',views:'—',dur:'0:14'},
+    {addr:'330 Pine St #501',city:'Seattle',price:'$640K',tpl:'Urban',status:'ready',views:'2.8k',dur:'0:16'},
+  ];
+  const grid=document.getElementById('grid');
+  function pins(){let s='';for(let i=0;i<4;i++){const x=20+Math.random()*60,y=20+Math.random()*55;s+=`<div class="tpin" style="left:${x}%;top:${y}%;background:${COLORS[i%COLORS.length]}"></div>`;}return s;}
+  const roads=`<svg viewBox="0 0 300 190" preserveAspectRatio="xMidYMid slice">
+    <line class="tr maj" x1="0" y1="95" x2="300" y2="95"/><line class="tr maj" x1="150" y1="0" x2="150" y2="190"/>
+    <line class="tr" x1="0" y1="45" x2="300" y2="45"/><line class="tr" x1="0" y1="145" x2="300" y2="145"/>
+    <line class="tr" x1="70" y1="0" x2="70" y2="190"/><line class="tr" x1="230" y1="0" x2="230" y2="190"/></svg>`;
+  LISTINGS.forEach(L=>{
+    const badge = L.status==='ready'?'<span class="badge ready">● Ready</span>'
+      : L.status==='render'?'<span class="badge render">◴ Rendering…</span>'
+      : '<span class="badge draft">Draft</span>';
+    const c=document.createElement('div');c.className='card';
+    c.onclick=()=>location.href='2-reel-player.html';
+    c.innerHTML=`<div class="thumb">${roads}${badge}${pins()}
+        <div class="thouse">🏡</div><div class="play">▶</div><div class="dur">${L.dur}</div></div>
+      <div class="meta"><h3>${L.addr}</h3><div class="addr">${L.city}, WA</div>
+        <div class="row"><span class="price">${L.price}</span><span class="tpl">${L.tpl}</span></div>
+        <div class="row"><span>👁 ${L.views} views</span><span>⋯</span></div></div>`;
+    grid.appendChild(c);
+  });
+</script>
+</body>
+</html>

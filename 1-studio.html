@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Locale — Studio</title>
+<style>
+  :root{
+    --bg:#0f1115; --panel:#171a21; --panel2:#1d212b; --line:#2a2f3a;
+    --ink:#e8ebf0; --muted:#8b93a4; --accent:#10b981; --accent2:#34d399;
+    --sch:#3b82f6; --din:#f97316; --shp:#a855f7; --prk:#22c55e; --trn:#64748b; --emp:#14b8a6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);height:100vh;overflow:hidden}
+  .app{display:grid;grid-template-columns:340px 1fr;height:100vh}
+
+  /* ---- Sidebar ---- */
+  .side{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;overflow-y:auto}
+  .brand{display:flex;align-items:center;gap:10px;padding:18px 20px;border-bottom:1px solid var(--line)}
+  .logo{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:800;color:#04130d}
+  .brand h1{font-size:15px;letter-spacing:.3px}
+  .brand small{display:block;color:var(--muted);font-size:11px;font-weight:500}
+  .sec{padding:16px 20px;border-bottom:1px solid var(--line)}
+  .sec h2{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:10px}
+  .addr{display:flex;gap:8px}
+  .addr input{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:10px 12px;font-size:13px}
+  .addr input:focus{outline:none;border-color:var(--accent)}
+  .addr button{background:var(--accent);border:none;border-radius:8px;color:#04130d;font-weight:700;padding:0 12px;cursor:pointer}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .fact{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+  .fact .k{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+  .fact .v{font-size:14px;font-weight:700;margin-top:2px}
+  .price .v{color:var(--accent2)}
+
+  .cat{display:flex;align-items:center;justify-content:space-between;padding:9px 10px;border-radius:8px;cursor:pointer;margin-bottom:6px;border:1px solid transparent;transition:.15s}
+  .cat:hover{background:var(--panel2)}
+  .cat.off{opacity:.4}
+  .cat .l{display:flex;align-items:center;gap:10px;font-size:13px}
+  .dot{width:11px;height:11px;border-radius:50%}
+  .cat .n{font-size:11px;color:var(--muted);background:var(--panel2);border-radius:20px;padding:2px 8px}
+  .toggle{width:34px;height:20px;border-radius:20px;background:#333a47;position:relative;transition:.2s}
+  .toggle::after{content:'';position:absolute;width:14px;height:14px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s}
+  .cat:not(.off) .toggle{background:var(--accent)}
+  .cat:not(.off) .toggle::after{left:17px}
+
+  .tpl{display:flex;gap:8px;flex-wrap:wrap}
+  .tpl .t{flex:1;min-width:90px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;cursor:pointer;text-align:center;transition:.15s}
+  .tpl .t.active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  .tpl .t .emo{font-size:18px}
+  .tpl .t .tn{font-size:12px;font-weight:600;margin-top:4px}
+  .tpl .t .td{font-size:10px;color:var(--muted)}
+
+  .gen{margin:auto 20px 20px;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:10px;color:#04130d;font-weight:800;font-size:14px;padding:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+  .gen:hover{filter:brightness(1.05)}
+
+  /* ---- Canvas / map ---- */
+  .stage{position:relative;overflow:hidden}
+  .topbar{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:linear-gradient(180deg,rgba(15,17,21,.85),transparent)}
+  .topbar .seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .topbar .seg button{background:none;border:none;color:var(--muted);padding:7px 14px;font-size:12px;cursor:pointer;font-weight:600}
+  .topbar .seg button.on{background:var(--panel2);color:var(--ink)}
+  .hint{font-size:12px;color:var(--muted)}
+  .pill{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:6px 14px;font-size:12px;color:var(--muted)}
+
+  .map{position:absolute;inset:0;background:
+     radial-gradient(120% 120% at 50% 40%, #232a23 0%, #1a1f1a 60%, #14181a 100%);}
+  .mapwrap{position:absolute;inset:0;transition:transform 1.2s cubic-bezier(.7,0,.2,1)}
+  svg.roads{position:absolute;inset:0;width:100%;height:100%}
+  .park{fill:#1f3322;opacity:.85}
+  .water{fill:#16384a;opacity:.8}
+  .road{stroke:#2c3340;stroke-linecap:round}
+  .road.major{stroke:#39424f;stroke-width:9}
+  .road.mid{stroke:#333b47;stroke-width:5}
+  .road.minor{stroke:#2a313c;stroke-width:2.5}
+  .roadline{stroke:#525c6b;stroke-width:1;stroke-dasharray:6 9;opacity:.5}
+
+  .marker{position:absolute;transform:translate(-50%,-50%);z-index:3;transition:.3s;cursor:pointer}
+  .marker .pin{width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:grid;place-items:center;box-shadow:0 6px 14px rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.9)}
+  .marker .pin span{transform:rotate(45deg);font-size:12px}
+  .marker .lbl{position:absolute;left:50%;top:-8px;transform:translate(-50%,-100%);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 9px;white-space:nowrap;font-size:11px;box-shadow:0 8px 20px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.2s}
+  .marker:hover .lbl,.marker.show .lbl{opacity:1}
+  .marker .lbl b{font-weight:700}
+  .marker .lbl .dt{color:var(--accent2);font-weight:700}
+  .marker.hidden{opacity:0;transform:translate(-50%,-50%) scale(.3);pointer-events:none}
+
+  .house{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4}
+  .house .ring{position:absolute;left:50%;top:50%;width:40px;height:40px;border-radius:50%;transform:translate(-50%,-50%);border:2px solid var(--accent2);animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{width:30px;height:30px;opacity:.9}100%{width:240px;height:240px;opacity:0}}
+  .house .core{position:relative;width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:22px;box-shadow:0 10px 30px rgba(16,185,129,.5);border:3px solid #04130d}
+  .house .tag{position:absolute;left:50%;top:-14px;transform:translate(-50%,-100%);background:#04130d;border:1px solid var(--accent);color:var(--accent2);font-weight:800;font-size:13px;padding:6px 12px;border-radius:10px;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+  .house .tag small{display:block;color:var(--muted);font-weight:500;font-size:10px}
+
+  .iso{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;border:1.5px dashed;pointer-events:none;opacity:0;transition:.5s}
+  .iso.on{opacity:.5}
+  .iso.r1{width:200px;height:200px;border-color:var(--accent2)}
+  .iso.r2{width:380px;height:380px;border-color:#6b8}
+  .iso.r3{width:560px;height:560px;border-color:#486}
+  .isoLabel{position:absolute;font-size:10px;color:var(--accent2);background:rgba(4,19,13,.8);padding:2px 6px;border-radius:6px}
+
+  .footer{position:absolute;bottom:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:linear-gradient(0deg,rgba(15,17,21,.9),transparent)}
+  .legend{display:flex;gap:14px;flex-wrap:wrap}
+  .legend .li{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
+  .ctrlbtn{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:8px 14px;font-size:12px;cursor:pointer;font-weight:600;display:flex;gap:7px;align-items:center}
+  .ctrlbtn:hover{border-color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="side">
+    <div class="brand">
+      <div class="logo">L</div>
+      <div><h1>Locale Studio</h1><small>working name · neighborhood reels</small></div>
+    </div>
+
+    <div class="sec">
+      <h2>Listing address</h2>
+      <div class="addr">
+        <input id="addrIn" value="1428 Maple Grove Ln, Bellevue" />
+        <button onclick="flash()">↵</button>
+      </div>
+      <div class="facts">
+        <div class="fact price"><div class="k">Price</div><div class="v">$749,000</div></div>
+        <div class="fact"><div class="k">Beds / Baths</div><div class="v">4 / 3</div></div>
+        <div class="fact"><div class="k">Sqft</div><div class="v">2,450</div></div>
+        <div class="fact"><div class="k">Walk Score</div><div class="v">82 ·  Very</div></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>What to show nearby</h2>
+      <div id="cats"></div>
+    </div>
+
+    <div class="sec">
+      <h2>Reel template</h2>
+      <div class="tpl" id="tpls">
+        <div class="t active" data-t="family"><div class="emo">👨‍👩‍👧</div><div class="tn">Family</div><div class="td">schools first</div></div>
+        <div class="t" data-t="urban"><div class="emo">🍸</div><div class="tn">Urban</div><div class="td">dining + transit</div></div>
+        <div class="t" data-t="luxe"><div class="emo">✨</div><div class="tn">Luxe</div><div class="td">slow cinematic</div></div>
+      </div>
+    </div>
+
+    <button class="gen" onclick="window.location.href='2-reel-player.html'">⚡ Generate reel →</button>
+  </aside>
+
+  <!-- STAGE -->
+  <section class="stage">
+    <div class="topbar">
+      <div class="seg">
+        <button class="on">9:16 Reel</button>
+        <button>16:9 MLS</button>
+      </div>
+      <div class="pill">Live preview · drag categories on/off to see the map respond</div>
+    </div>
+
+    <div class="map">
+      <div class="mapwrap" id="mapwrap">
+        <svg class="roads" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice">
+          <rect class="park" x="40" y="60" width="180" height="150" rx="18"/>
+          <rect class="park" x="760" y="420" width="210" height="200" rx="20"/>
+          <path class="water" d="M0,600 Q200,560 360,610 T720,600 L760,700 L0,700 Z"/>
+          <!-- major roads -->
+          <line class="road major" x1="0" y1="350" x2="1000" y2="350"/>
+          <line class="road major" x1="500" y1="0" x2="500" y2="700"/>
+          <line class="roadline" x1="0" y1="350" x2="1000" y2="350"/>
+          <line class="roadline" x1="500" y1="0" x2="500" y2="700"/>
+          <!-- mid roads -->
+          <line class="road mid" x1="0" y1="160" x2="1000" y2="160"/>
+          <line class="road mid" x1="0" y1="540" x2="1000" y2="540"/>
+          <line class="road mid" x1="240" y1="0" x2="240" y2="700"/>
+          <line class="road mid" x1="760" y1="0" x2="760" y2="700"/>
+          <!-- minor grid -->
+          <line class="road minor" x1="0" y1="255" x2="1000" y2="255"/>
+          <line class="road minor" x1="0" y1="445" x2="1000" y2="445"/>
+          <line class="road minor" x1="120" y1="0" x2="120" y2="700"/>
+          <line class="road minor" x1="370" y1="0" x2="370" y2="700"/>
+          <line class="road minor" x1="630" y1="0" x2="630" y2="700"/>
+          <line class="road minor" x1="880" y1="0" x2="880" y2="700"/>
+        </svg>
+
+        <!-- isochrone rings -->
+        <div class="iso r3" id="r3"></div>
+        <div class="iso r2" id="r2"></div>
+        <div class="iso r1" id="r1"></div>
+
+        <!-- POI markers injected here -->
+        <div id="markers"></div>
+
+        <!-- house -->
+        <div class="house">
+          <div class="ring"></div>
+          <div class="tag">$749K · The Listing<small>1428 Maple Grove Ln</small></div>
+          <div class="core">🏡</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="legend" id="legend"></div>
+      <button class="ctrlbtn" id="isoBtn" onclick="toggleIso()">◎ Drive-time rings</button>
+    </div>
+  </section>
+</div>
+
+<script>
+  const CATS = [
+    {id:'sch', name:'Schools', color:'var(--sch)', emo:'🎓', pois:[
+      {n:'Oakridge Elementary', m:4, x:34, y:30, extra:'★ 9/10'},
+      {n:'Lincoln Middle', m:7, x:70, y:24, extra:'★ 8/10'},
+      {n:'Westview High', m:9, x:78, y:66, extra:'★ 9/10'},
+    ]},
+    {id:'din', name:'Dining', color:'var(--din)', emo:'🍽️', pois:[
+      {n:'Brew & Bean Café', m:3, x:58, y:42, extra:'☕'},
+      {n:'Sakura Sushi', m:5, x:44, y:60, extra:'$$'},
+      {n:'The Copper Kettle', m:6, x:64, y:72, extra:'$$$'},
+    ]},
+    {id:'shp', name:'Shopping', color:'var(--shp)', emo:'🛍️', pois:[
+      {n:'Maple Grove Plaza', m:4, x:30, y:52, extra:'retail'},
+      {n:'Whole Foods Market', m:6, x:22, y:38, extra:'grocery'},
+    ]},
+    {id:'prk', name:'Parks & trails', color:'var(--prk)', emo:'🌳', pois:[
+      {n:'Riverside Park', m:3, x:50, y:80, extra:'12 ac'},
+      {n:'Cedar Trail Head', m:5, x:84, y:48, extra:'hiking'},
+    ]},
+    {id:'trn', name:'Transit', color:'var(--trn)', emo:'🚉', pois:[
+      {n:'Metro Light Rail', m:8, x:40, y:14, extra:'Line 2'},
+    ]},
+    {id:'emp', name:'Employers', color:'var(--emp)', emo:'🏢', pois:[
+      {n:'Eastside Tech Park', m:15, x:88, y:18, extra:'12k jobs'},
+    ]},
+  ];
+  const state = {}; CATS.forEach(c=>state[c.id]=true);
+
+  const catBox = document.getElementById('cats');
+  const legend = document.getElementById('legend');
+  CATS.forEach(c=>{
+    const total = c.pois.length;
+    const el = document.createElement('div');
+    el.className='cat'; el.dataset.id=c.id;
+    el.innerHTML = `<div class="l"><span class="dot" style="background:${c.color}"></span>${c.emo} ${c.name}</div>
+      <div style="display:flex;gap:8px;align-items:center"><span class="n">${total}</span><span class="toggle"></span></div>`;
+    el.onclick = ()=>{ state[c.id]=!state[c.id]; el.classList.toggle('off',!state[c.id]); render(); };
+    catBox.appendChild(el);
+    const li=document.createElement('div'); li.className='li';
+    li.innerHTML=`<span class="dot" style="background:${c.color}"></span>${c.name}`;
+    legend.appendChild(li);
+  });
+
+  const markers = document.getElementById('markers');
+  function render(){
+    markers.innerHTML='';
+    CATS.forEach(c=>{
+      if(!state[c.id]) return;
+      c.pois.forEach((p,i)=>{
+        const m=document.createElement('div');
+        m.className='marker';
+        m.style.left=p.x+'%'; m.style.top=p.y+'%';
+        m.style.animation=`pop .4s ${i*.05}s both`;
+        m.innerHTML=`<div class="pin" style="background:${c.color}"><span>${c.emo}</span></div>
+          <div class="lbl"><b>${p.n}</b> · ${p.extra}<br><span class="dt">${p.m} min drive</span></div>`;
+        markers.appendChild(m);
+      });
+    });
+  }
+  render();
+
+  let iso=false;
+  function toggleIso(){
+    iso=!iso;
+    ['r1','r2','r3'].forEach(id=>document.getElementById(id).classList.toggle('on',iso));
+    document.getElementById('isoBtn').style.borderColor = iso?'var(--accent)':'var(--line)';
+  }
+
+  // template switch
+  document.querySelectorAll('#tpls .t').forEach(t=>t.onclick=()=>{
+    document.querySelectorAll('#tpls .t').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+  });
+
+  function flash(){
+    const w=document.getElementById('mapwrap');
+    w.style.transform='scale(1.06)';
+    setTimeout(()=>w.style.transform='scale(1)',650);
+  }
+
+  const style=document.createElement('style');
+  style.textContent='@keyframes pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}';
+  document.head.appendChild(style);
+</script>
+</body>
+</html>
